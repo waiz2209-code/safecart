@@ -1,0 +1,2106 @@
+{
+ "trained_at": "2026-12-16 23:07",
+ "split": {
+  "train_years": "2015-2024",
+  "test_years": "2025-2026",
+  "train_alerts": 12569,
+  "test_alerts": 4815,
+  "train_chemical_pct": 51.1,
+  "test_chemical_pct": 58.4,
+  "validation_years": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ]
+ },
+ "tuning": {
+  "logistic": [
+   {
+    "params": {
+     "C": 0.1
+    },
+    "mean_pr_auc": 0.949
+   },
+   {
+    "params": {
+     "C": 0.3
+    },
+    "mean_pr_auc": 0.9531
+   },
+   {
+    "params": {
+     "C": 1.0
+    },
+    "mean_pr_auc": 0.9553
+   },
+   {
+    "params": {
+     "C": 3.0
+    },
+    "mean_pr_auc": 0.9552
+   }
+  ],
+  "boosting": [
+   {
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 15
+    },
+    "mean_pr_auc": 0.9537
+   },
+   {
+    "params": {
+     "learning_rate": 0.05,
+     "max_leaf_nodes": 31
+    },
+    "mean_pr_auc": 0.9541
+   },
+   {
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 15
+    },
+    "mean_pr_auc": 0.9535
+   },
+   {
+    "params": {
+     "learning_rate": 0.1,
+     "max_leaf_nodes": 31
+    },
+    "mean_pr_auc": 0.9523
+   }
+  ],
+  "baseline_mean_pr_auc": 0.8337,
+  "best_logistic": {
+   "C": 1.0
+  },
+  "best_boosting": {
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 31
+  },
+  "per_year": {
+   "Category-only baseline": {
+    "2020": 0.6681673880183264,
+    "2021": 0.7883888123624683,
+    "2022": 0.8074388735408649,
+    "2023": 0.9588010016546686,
+    "2024": 0.9459261544686639
+   },
+   "Logistic regression": {
+    "2020": 0.917616527710298,
+    "2021": 0.9475418892017808,
+    "2022": 0.9429117353942353,
+    "2023": 0.9822917258622008,
+    "2024": 0.9861125178427005
+   },
+   "Gradient boosting": {
+    "2020": 0.9094715174068662,
+    "2021": 0.9472809156175664,
+    "2022": 0.9429862682669997,
+    "2023": 0.9830242426402989,
+    "2024": 0.9876390631070104
+   }
+  }
+ },
+ "chosen_model": "logistic",
+ "chosen_model_name": "Logistic regression",
+ "boosting_clearly_better": false,
+ "test": {
+  "Category-only baseline": {
+   "pr_auc": 0.9382,
+   "roc_auc": 0.9357,
+   "brier": 0.0845,
+   "f1_at_0_5": 0.8988,
+   "recall_top_10": 0.1698,
+   "precision_top_10": 0.9896,
+   "recall_top_20": 0.3356,
+   "precision_top_20": 0.9792,
+   "recall_top_30": 0.5032,
+   "precision_top_30": 0.9792
+  },
+  "Logistic regression": {
+   "pr_auc": 0.9821,
+   "roc_auc": 0.9705,
+   "brier": 0.0583,
+   "f1_at_0_5": 0.9335,
+   "recall_top_10": 0.1715,
+   "precision_top_10": 1.0,
+   "recall_top_20": 0.3427,
+   "precision_top_20": 1.0,
+   "recall_top_30": 0.5125,
+   "precision_top_30": 0.9972
+  },
+  "Gradient boosting": {
+   "pr_auc": 0.9807,
+   "roc_auc": 0.9679,
+   "brier": 0.0619,
+   "f1_at_0_5": 0.9329,
+   "recall_top_10": 0.1715,
+   "precision_top_10": 1.0,
+   "recall_top_20": 0.3427,
+   "precision_top_20": 1.0,
+   "recall_top_30": 0.5128,
+   "precision_top_30": 0.9979
+  }
+ },
+ "within_category": {
+  "Category-only baseline": [
+   {
+    "category": "Cosmetics",
+    "test_alerts": 2221,
+    "chemical_pct": 97.9,
+    "pr_auc": 0.9793,
+    "roc_auc": 0.5
+   },
+   {
+    "category": "Toys",
+    "test_alerts": 1236,
+    "chemical_pct": 31.6,
+    "pr_auc": 0.3163,
+    "roc_auc": 0.5
+   },
+   {
+    "category": "Jewellery",
+    "test_alerts": 156,
+    "chemical_pct": 100.0
+   },
+   {
+    "category": "Childcare",
+    "test_alerts": 201,
+    "chemical_pct": 6.0,
+    "pr_auc": 0.0597,
+    "roc_auc": 0.5
+   },
+   {
+    "category": "Electrical",
+    "test_alerts": 1001,
+    "chemical_pct": 7.6,
+    "pr_auc": 0.0759,
+    "roc_auc": 0.5
+   }
+  ],
+  "Logistic regression": [
+   {
+    "category": "Cosmetics",
+    "test_alerts": 2221,
+    "chemical_pct": 97.9,
+    "pr_auc": 0.9976,
+    "roc_auc": 0.9049
+   },
+   {
+    "category": "Toys",
+    "test_alerts": 1236,
+    "chemical_pct": 31.6,
+    "pr_auc": 0.7637,
+    "roc_auc": 0.8269
+   },
+   {
+    "category": "Jewellery",
+    "test_alerts": 156,
+    "chemical_pct": 100.0
+   },
+   {
+    "category": "Childcare",
+    "test_alerts": 201,
+    "chemical_pct": 6.0,
+    "pr_auc": 0.215,
+    "roc_auc": 0.81
+   },
+   {
+    "category": "Electrical",
+    "test_alerts": 1001,
+    "chemical_pct": 7.6,
+    "pr_auc": 0.4009,
+    "roc_auc": 0.7695
+   }
+  ],
+  "Gradient boosting": [
+   {
+    "category": "Cosmetics",
+    "test_alerts": 2221,
+    "chemical_pct": 97.9,
+    "pr_auc": 0.998,
+    "roc_auc": 0.9171
+   },
+   {
+    "category": "Toys",
+    "test_alerts": 1236,
+    "chemical_pct": 31.6,
+    "pr_auc": 0.7487,
+    "roc_auc": 0.8141
+   },
+   {
+    "category": "Jewellery",
+    "test_alerts": 156,
+    "chemical_pct": 100.0
+   },
+   {
+    "category": "Childcare",
+    "test_alerts": 201,
+    "chemical_pct": 6.0,
+    "pr_auc": 0.1925,
+    "roc_auc": 0.8025
+   },
+   {
+    "category": "Electrical",
+    "test_alerts": 1001,
+    "chemical_pct": 7.6,
+    "pr_auc": 0.388,
+    "roc_auc": 0.7617
+   }
+  ]
+ },
+ "pr_curves": [
+  {
+   "model": "Category-only baseline",
+   "recall": 1.0,
+   "precision": 0.5836
+  },
+  {
+   "model": "Category-only baseline",
+   "recall": 0.973,
+   "precision": 0.7168
+  },
+  {
+   "model": "Category-only baseline",
+   "recall": 0.9687,
+   "precision": 0.7534
+  },
+  {
+   "model": "Category-only baseline",
+   "recall": 0.8295,
+   "precision": 0.9806
+  },
+  {
+   "model": "Category-only baseline",
+   "recall": 0.0555,
+   "precision": 1.0
+  },
+  {
+   "model": "Category-only baseline",
+   "recall": 0.0,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 1.0,
+   "precision": 0.5836
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.5867
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.5986
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.6043
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.6076
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.6131
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9996,
+   "precision": 0.6212
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9989,
+   "precision": 0.6254
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9986,
+   "precision": 0.6287
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9979,
+   "precision": 0.6314
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9972,
+   "precision": 0.6371
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9968,
+   "precision": 0.6396
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9964,
+   "precision": 0.6428
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9957,
+   "precision": 0.645
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.995,
+   "precision": 0.6504
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.994,
+   "precision": 0.6532
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9936,
+   "precision": 0.6576
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9936,
+   "precision": 0.6633
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9929,
+   "precision": 0.6654
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9929,
+   "precision": 0.6694
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9922,
+   "precision": 0.6731
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9922,
+   "precision": 0.6765
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9918,
+   "precision": 0.6816
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9915,
+   "precision": 0.6845
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9904,
+   "precision": 0.694
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9904,
+   "precision": 0.6985
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.99,
+   "precision": 0.7031
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9893,
+   "precision": 0.7076
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.989,
+   "precision": 0.7102
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9886,
+   "precision": 0.7138
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9875,
+   "precision": 0.7161
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9872,
+   "precision": 0.7196
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9858,
+   "precision": 0.7251
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9851,
+   "precision": 0.7294
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.984,
+   "precision": 0.7425
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9826,
+   "precision": 0.748
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9819,
+   "precision": 0.7518
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9819,
+   "precision": 0.7553
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9783,
+   "precision": 0.7583
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9769,
+   "precision": 0.7617
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9769,
+   "precision": 0.7663
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9769,
+   "precision": 0.7709
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9762,
+   "precision": 0.7738
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9747,
+   "precision": 0.7799
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.974,
+   "precision": 0.7849
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9715,
+   "precision": 0.7892
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9683,
+   "precision": 0.8067
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9673,
+   "precision": 0.8097
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9665,
+   "precision": 0.8137
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9651,
+   "precision": 0.8196
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9637,
+   "precision": 0.8236
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9633,
+   "precision": 0.8271
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9619,
+   "precision": 0.8297
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9612,
+   "precision": 0.8365
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9601,
+   "precision": 0.8415
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9587,
+   "precision": 0.8453
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9573,
+   "precision": 0.8491
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9562,
+   "precision": 0.8538
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9541,
+   "precision": 0.8604
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.953,
+   "precision": 0.8655
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9505,
+   "precision": 0.8683
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9488,
+   "precision": 0.873
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9473,
+   "precision": 0.8774
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9445,
+   "precision": 0.8811
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9427,
+   "precision": 0.8848
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9423,
+   "precision": 0.8895
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9388,
+   "precision": 0.8939
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9381,
+   "precision": 0.9037
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9359,
+   "precision": 0.9075
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9349,
+   "precision": 0.915
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9327,
+   "precision": 0.9184
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.931,
+   "precision": 0.9221
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9285,
+   "precision": 0.9275
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9253,
+   "precision": 0.9369
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.921,
+   "precision": 0.9431
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9189,
+   "precision": 0.9475
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9149,
+   "precision": 0.9533
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9107,
+   "precision": 0.966
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9078,
+   "precision": 0.9696
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9053,
+   "precision": 0.9732
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.9032,
+   "precision": 0.9769
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8932,
+   "precision": 0.977
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.889,
+   "precision": 0.9788
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8854,
+   "precision": 0.9811
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8794,
+   "precision": 0.9821
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8751,
+   "precision": 0.9832
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8687,
+   "precision": 0.9851
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.863,
+   "precision": 0.9882
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8555,
+   "precision": 0.9889
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8502,
+   "precision": 0.9901
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8438,
+   "precision": 0.9912
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8267,
+   "precision": 0.991
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8078,
+   "precision": 0.9913
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.8007,
+   "precision": 0.9916
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7893,
+   "precision": 0.9924
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7829,
+   "precision": 0.9932
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7552,
+   "precision": 0.9934
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7473,
+   "precision": 0.9943
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7367,
+   "precision": 0.9942
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.7096,
+   "precision": 0.994
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6964,
+   "precision": 0.9954
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6875,
+   "precision": 0.9959
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6804,
+   "precision": 0.9958
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6715,
+   "precision": 0.9963
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6662,
+   "precision": 0.9963
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6584,
+   "precision": 0.9962
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6502,
+   "precision": 0.9962
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6384,
+   "precision": 0.9961
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6249,
+   "precision": 0.996
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6185,
+   "precision": 0.996
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.6117,
+   "precision": 0.9965
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5961,
+   "precision": 0.997
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5811,
+   "precision": 0.9969
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5712,
+   "precision": 0.9969
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5616,
+   "precision": 0.9968
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5541,
+   "precision": 0.9968
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5463,
+   "precision": 0.9968
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5395,
+   "precision": 0.9967
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5327,
+   "precision": 0.9967
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.5142,
+   "precision": 0.9972
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4875,
+   "precision": 0.9978
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4754,
+   "precision": 0.9985
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4637,
+   "precision": 0.9985
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4541,
+   "precision": 0.9984
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.447,
+   "precision": 0.9984
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4374,
+   "precision": 0.9984
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4263,
+   "precision": 0.9983
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.4107,
+   "precision": 0.9983
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3961,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3833,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3669,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3559,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3448,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.331,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.3228,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.2968,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.289,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.2658,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.2559,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.2441,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.2181,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1868,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1694,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1555,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1367,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1242,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1153,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.1053,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.095,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.0281,
+   "precision": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "recall": 0.0174,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 1.0,
+   "precision": 0.5836
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6038
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6128
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6195
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6219
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6255
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6286
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9996,
+   "precision": 0.6318
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9989,
+   "precision": 0.6341
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9982,
+   "precision": 0.6353
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9972,
+   "precision": 0.6365
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9972,
+   "precision": 0.6384
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9968,
+   "precision": 0.6399
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9964,
+   "precision": 0.6423
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9964,
+   "precision": 0.6446
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9964,
+   "precision": 0.6497
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9961,
+   "precision": 0.6528
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9957,
+   "precision": 0.6545
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9954,
+   "precision": 0.6561
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9947,
+   "precision": 0.6598
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9943,
+   "precision": 0.6619
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.994,
+   "precision": 0.665
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9936,
+   "precision": 0.6668
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9936,
+   "precision": 0.6742
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9936,
+   "precision": 0.6764
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9936,
+   "precision": 0.6795
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9936,
+   "precision": 0.6816
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9932,
+   "precision": 0.6846
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9929,
+   "precision": 0.687
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9922,
+   "precision": 0.6889
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9922,
+   "precision": 0.6913
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9918,
+   "precision": 0.6941
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9907,
+   "precision": 0.6958
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.99,
+   "precision": 0.6976
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9893,
+   "precision": 0.7026
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9868,
+   "precision": 0.7149
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9868,
+   "precision": 0.7188
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9861,
+   "precision": 0.7216
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9861,
+   "precision": 0.7243
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9861,
+   "precision": 0.7265
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9858,
+   "precision": 0.7293
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9854,
+   "precision": 0.7312
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9847,
+   "precision": 0.7345
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9822,
+   "precision": 0.7439
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9797,
+   "precision": 0.7489
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9776,
+   "precision": 0.753
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9776,
+   "precision": 0.7555
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9733,
+   "precision": 0.7585
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9719,
+   "precision": 0.7605
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9698,
+   "precision": 0.7691
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9694,
+   "precision": 0.7734
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9669,
+   "precision": 0.7825
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9665,
+   "precision": 0.7857
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9658,
+   "precision": 0.789
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9658,
+   "precision": 0.7915
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9619,
+   "precision": 0.8107
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9594,
+   "precision": 0.816
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9591,
+   "precision": 0.8184
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9562,
+   "precision": 0.8286
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9548,
+   "precision": 0.8304
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9537,
+   "precision": 0.8331
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9498,
+   "precision": 0.8385
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9484,
+   "precision": 0.842
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9452,
+   "precision": 0.8486
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9445,
+   "precision": 0.8512
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9434,
+   "precision": 0.8541
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9423,
+   "precision": 0.8603
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9416,
+   "precision": 0.8661
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9406,
+   "precision": 0.8688
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.937,
+   "precision": 0.8785
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9359,
+   "precision": 0.8805
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9345,
+   "precision": 0.8851
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9338,
+   "precision": 0.8965
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9317,
+   "precision": 0.9068
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9317,
+   "precision": 0.9119
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9302,
+   "precision": 0.914
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9292,
+   "precision": 0.9168
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9281,
+   "precision": 0.9216
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.926,
+   "precision": 0.926
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9228,
+   "precision": 0.9327
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9174,
+   "precision": 0.9454
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9167,
+   "precision": 0.9499
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9121,
+   "precision": 0.9542
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9075,
+   "precision": 0.959
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.905,
+   "precision": 0.9618
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9025,
+   "precision": 0.9646
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.9011,
+   "precision": 0.9683
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8986,
+   "precision": 0.9704
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8957,
+   "precision": 0.9718
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8932,
+   "precision": 0.9732
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8904,
+   "precision": 0.9751
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8883,
+   "precision": 0.9769
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8858,
+   "precision": 0.9792
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8829,
+   "precision": 0.9806
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8754,
+   "precision": 0.9809
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8701,
+   "precision": 0.9839
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8665,
+   "precision": 0.9842
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8569,
+   "precision": 0.9853
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8534,
+   "precision": 0.9864
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8463,
+   "precision": 0.9875
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8413,
+   "precision": 0.9895
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8359,
+   "precision": 0.9895
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8203,
+   "precision": 0.9897
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8153,
+   "precision": 0.9896
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8103,
+   "precision": 0.9913
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8075,
+   "precision": 0.9921
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.8025,
+   "precision": 0.9925
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7989,
+   "precision": 0.9934
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7929,
+   "precision": 0.9933
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7875,
+   "precision": 0.9933
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7544,
+   "precision": 0.9934
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7516,
+   "precision": 0.9944
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7477,
+   "precision": 0.9943
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7238,
+   "precision": 0.9951
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7189,
+   "precision": 0.9956
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7146,
+   "precision": 0.9955
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7093,
+   "precision": 0.9955
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.7043,
+   "precision": 0.996
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6993,
+   "precision": 0.9959
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6954,
+   "precision": 0.9959
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6658,
+   "precision": 0.9963
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6609,
+   "precision": 0.9962
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6566,
+   "precision": 0.9962
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6495,
+   "precision": 0.9962
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.6402,
+   "precision": 0.9967
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.61,
+   "precision": 0.9965
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5996,
+   "precision": 0.9965
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5797,
+   "precision": 0.9969
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5712,
+   "precision": 0.9975
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5658,
+   "precision": 0.9975
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5594,
+   "precision": 0.9975
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5527,
+   "precision": 0.9974
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5484,
+   "precision": 0.9974
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5381,
+   "precision": 0.9974
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5327,
+   "precision": 0.9973
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.526,
+   "precision": 0.9973
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5217,
+   "precision": 0.9973
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5167,
+   "precision": 0.9979
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5103,
+   "precision": 0.9979
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.5011,
+   "precision": 0.9979
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4911,
+   "precision": 0.9978
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4815,
+   "precision": 0.9978
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4733,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4594,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4466,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4402,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4327,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4267,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4203,
+   "precision": 0.9992
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4121,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.406,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.4007,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3875,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3794,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3683,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3523,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3231,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.3085,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.2754,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.258,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.2416,
+   "precision": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "recall": 0.1854,
+   "precision": 1.0
+  }
+ ],
+ "calibration": [
+  {
+   "model": "Logistic regression",
+   "predicted": 0.0194,
+   "observed": 0.0249
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.058,
+   "observed": 0.0497
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.108,
+   "observed": 0.1125
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.2149,
+   "observed": 0.1892
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.591,
+   "observed": 0.5114
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.9151,
+   "observed": 0.9667
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.9627,
+   "observed": 0.9917
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.9835,
+   "observed": 0.9917
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.9922,
+   "observed": 1.0
+  },
+  {
+   "model": "Logistic regression",
+   "predicted": 0.9969,
+   "observed": 1.0
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.0064,
+   "observed": 0.0207
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.0372,
+   "observed": 0.0561
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.1081,
+   "observed": 0.1345
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.2167,
+   "observed": 0.1903
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.6099,
+   "observed": 0.5021
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.9449,
+   "observed": 0.9559
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.9815,
+   "observed": 0.9892
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.9927,
+   "observed": 0.994
+  },
+  {
+   "model": "Gradient boosting",
+   "predicted": 0.9968,
+   "observed": 1.0
+  }
+ ],
+ "thresholds": {
+  "red": 0.2984,
+  "green": 0.1848,
+  "red_precision_target": 0.9,
+  "green_max_miss": 0.05,
+  "escalate_min_chemical": 4,
+  "escalate_min_similarity": 0.5
+ },
+ "flags_test_score_only": [
+  {
+   "flag": "Red",
+   "listings": 2933,
+   "share_pct": 60.9,
+   "chemical_pct_in_flag": 89.9,
+   "share_of_all_chemical_pct": 93.8
+  },
+  {
+   "flag": "Amber",
+   "listings": 258,
+   "share_pct": 5.4,
+   "chemical_pct_in_flag": 22.9,
+   "share_of_all_chemical_pct": 2.1
+  },
+  {
+   "flag": "Green",
+   "listings": 1624,
+   "share_pct": 33.7,
+   "chemical_pct_in_flag": 7.0,
+   "share_of_all_chemical_pct": 4.1
+  }
+ ],
+ "flags_test_with_lookalikes": [
+  {
+   "flag": "Red",
+   "listings": 2933,
+   "share_pct": 60.9,
+   "chemical_pct_in_flag": 89.9,
+   "share_of_all_chemical_pct": 93.8
+  },
+  {
+   "flag": "Amber",
+   "listings": 260,
+   "share_pct": 5.4,
+   "chemical_pct_in_flag": 22.7,
+   "share_of_all_chemical_pct": 2.1
+  },
+  {
+   "flag": "Green",
+   "listings": 1622,
+   "share_pct": 33.7,
+   "chemical_pct_in_flag": 7.0,
+   "share_of_all_chemical_pct": 4.1
+  }
+ ],
+ "lookalike": {
+  "precision_at_5_same_hazard_label": 0.8969,
+  "random_same_category_neighbours": 0.8165,
+  "median_top_similarity": 0.5268
+ },
+ "top_weights": [
+  {
+   "feature": "type word: slime",
+   "weight": 3.815
+  },
+  {
+   "feature": "type word: balloons",
+   "weight": 3.529
+  },
+  {
+   "feature": "category = Jewellery",
+   "weight": 3.405
+  },
+  {
+   "feature": "type word: toy slime",
+   "weight": 3.107
+  },
+  {
+   "feature": "type word: plastic doll",
+   "weight": 3.089
+  },
+  {
+   "feature": "type word: perfume",
+   "weight": 2.786
+  },
+  {
+   "feature": "type word: inflatable",
+   "weight": 2.526
+  },
+  {
+   "feature": "type word: doll",
+   "weight": 2.288
+  },
+  {
+   "feature": "type word: button batteries",
+   "weight": 2.188
+  },
+  {
+   "feature": "category = Cosmetics",
+   "weight": 2.172
+  },
+  {
+   "feature": "type word: button",
+   "weight": 2.131
+  },
+  {
+   "feature": "brand = rubbabu",
+   "weight": 2.084
+  },
+  {
+   "feature": "type word: rattle",
+   "weight": -2.689
+  },
+  {
+   "feature": "category = Electrical appliances and equipment",
+   "weight": -2.454
+  },
+  {
+   "feature": "type word: swing",
+   "weight": -2.401
+  },
+  {
+   "feature": "type word: magnetic",
+   "weight": -2.299
+  },
+  {
+   "feature": "type word: charger",
+   "weight": -2.164
+  },
+  {
+   "feature": "type word: powder",
+   "weight": -2.114
+  },
+  {
+   "feature": "category = Childcare articles and children's equipment",
+   "weight": -2.105
+  },
+  {
+   "feature": "brand = ledy toys",
+   "weight": -1.892
+  },
+  {
+   "feature": "type word: wooden",
+   "weight": -1.748
+  },
+  {
+   "feature": "type word: soother holder",
+   "weight": -1.738
+  },
+  {
+   "feature": "type word: holder",
+   "weight": -1.729
+  },
+  {
+   "feature": "type word: cleansing",
+   "weight": -1.63
+  }
+ ]
+}

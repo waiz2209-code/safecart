@@ -1,0 +1,875 @@
+{
+ "raw_rows": 31152,
+ "raw_columns": 30,
+ "repeated_alert_numbers": 12,
+ "rows_after_dedupe": 31140,
+ "rows_5cat": 17384,
+ "first_date": "2015-01-09",
+ "last_date": "2026-09-25",
+ "chemical_share_5cat": 53.1,
+ "pakistan_origin": 130,
+ "pakistan_origin_5cat": 56,
+ "counterfeit_unknown": 16666,
+ "brand_unknown": 6440,
+ "brands_seen_once_pct": 75.6,
+ "multi_tag_pct": 12.0,
+ "countries_of_origin": 109,
+ "with_image": 27540,
+ "alerts_per_year": [
+  {
+   "year": 2015,
+   "group": "Our five categories",
+   "alerts": 873
+  },
+  {
+   "year": 2015,
+   "group": "All other categories",
+   "alerts": 982
+  },
+  {
+   "year": 2016,
+   "group": "Our five categories",
+   "alerts": 824
+  },
+  {
+   "year": 2016,
+   "group": "All other categories",
+   "alerts": 1049
+  },
+  {
+   "year": 2017,
+   "group": "Our five categories",
+   "alerts": 926
+  },
+  {
+   "year": 2017,
+   "group": "All other categories",
+   "alerts": 1094
+  },
+  {
+   "year": 2018,
+   "group": "Our five categories",
+   "alerts": 1045
+  },
+  {
+   "year": 2018,
+   "group": "All other categories",
+   "alerts": 1002
+  },
+  {
+   "year": 2019,
+   "group": "Our five categories",
+   "alerts": 1036
+  },
+  {
+   "year": 2019,
+   "group": "All other categories",
+   "alerts": 1117
+  },
+  {
+   "year": 2020,
+   "group": "Our five categories",
+   "alerts": 1051
+  },
+  {
+   "year": 2020,
+   "group": "All other categories",
+   "alerts": 1162
+  },
+  {
+   "year": 2021,
+   "group": "Our five categories",
+   "alerts": 897
+  },
+  {
+   "year": 2021,
+   "group": "All other categories",
+   "alerts": 1207
+  },
+  {
+   "year": 2022,
+   "group": "Our five categories",
+   "alerts": 1054
+  },
+  {
+   "year": 2022,
+   "group": "All other categories",
+   "alerts": 1045
+  },
+  {
+   "year": 2023,
+   "group": "Our five categories",
+   "alerts": 2142
+  },
+  {
+   "year": 2023,
+   "group": "All other categories",
+   "alerts": 1199
+  },
+  {
+   "year": 2024,
+   "group": "Our five categories",
+   "alerts": 2721
+  },
+  {
+   "year": 2024,
+   "group": "All other categories",
+   "alerts": 1345
+  },
+  {
+   "year": 2025,
+   "group": "Our five categories",
+   "alerts": 3169
+  },
+  {
+   "year": 2025,
+   "group": "All other categories",
+   "alerts": 1537
+  },
+  {
+   "year": 2026,
+   "group": "Our five categories",
+   "alerts": 1646
+  },
+  {
+   "year": 2026,
+   "group": "All other categories",
+   "alerts": 1017
+  }
+ ],
+ "chemical_by_category": [
+  {
+   "category": "Childcare",
+   "alerts": 990,
+   "chemical_pct": 6.4
+  },
+  {
+   "category": "Cosmetics",
+   "alerts": 5517,
+   "chemical_pct": 96.2
+  },
+  {
+   "category": "Electrical",
+   "alerts": 3186,
+   "chemical_pct": 6.7
+  },
+  {
+   "category": "Jewellery",
+   "alerts": 1047,
+   "chemical_pct": 98.8
+  },
+  {
+   "category": "Toys",
+   "alerts": 6644,
+   "chemical_pct": 39.3
+  }
+ ],
+ "chemical_share_trend": [
+  {
+   "year": 2015,
+   "series": "Actual",
+   "pct": 39.4
+  },
+  {
+   "year": 2016,
+   "series": "Actual",
+   "pct": 33.7
+  },
+  {
+   "year": 2017,
+   "series": "Actual",
+   "pct": 31.6
+  },
+  {
+   "year": 2018,
+   "series": "Actual",
+   "pct": 43.0
+  },
+  {
+   "year": 2019,
+   "series": "Actual",
+   "pct": 40.5
+  },
+  {
+   "year": 2020,
+   "series": "Actual",
+   "pct": 37.4
+  },
+  {
+   "year": 2021,
+   "series": "Actual",
+   "pct": 43.5
+  },
+  {
+   "year": 2022,
+   "series": "Actual",
+   "pct": 49.5
+  },
+  {
+   "year": 2023,
+   "series": "Actual",
+   "pct": 69.0
+  },
+  {
+   "year": 2024,
+   "series": "Actual",
+   "pct": 68.1
+  },
+  {
+   "year": 2025,
+   "series": "Actual",
+   "pct": 66.0
+  },
+  {
+   "year": 2026,
+   "series": "Actual",
+   "pct": 43.6
+  },
+  {
+   "year": 2015,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 41.1
+  },
+  {
+   "year": 2016,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 36.6
+  },
+  {
+   "year": 2017,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 35.8
+  },
+  {
+   "year": 2018,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 42.7
+  },
+  {
+   "year": 2019,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 42.1
+  },
+  {
+   "year": 2020,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 39.1
+  },
+  {
+   "year": 2021,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 41.3
+  },
+  {
+   "year": 2022,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 40.8
+  },
+  {
+   "year": 2023,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 43.8
+  },
+  {
+   "year": 2024,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 43.7
+  },
+  {
+   "year": 2025,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 39.6
+  },
+  {
+   "year": 2026,
+   "series": "If category mix stayed as 2015-2022",
+   "pct": 33.9
+  }
+ ],
+ "category_mix": [
+  {
+   "year": 2015,
+   "category": "Childcare",
+   "pct": 8.2
+  },
+  {
+   "year": 2015,
+   "category": "Cosmetics",
+   "pct": 5.3
+  },
+  {
+   "year": 2015,
+   "category": "Electrical",
+   "pct": 21.4
+  },
+  {
+   "year": 2015,
+   "category": "Jewellery",
+   "pct": 11.3
+  },
+  {
+   "year": 2015,
+   "category": "Toys",
+   "pct": 53.7
+  },
+  {
+   "year": 2016,
+   "category": "Childcare",
+   "pct": 9.7
+  },
+  {
+   "year": 2016,
+   "category": "Cosmetics",
+   "pct": 10.6
+  },
+  {
+   "year": 2016,
+   "category": "Electrical",
+   "pct": 18.0
+  },
+  {
+   "year": 2016,
+   "category": "Jewellery",
+   "pct": 3.5
+  },
+  {
+   "year": 2016,
+   "category": "Toys",
+   "pct": 58.3
+  },
+  {
+   "year": 2017,
+   "category": "Childcare",
+   "pct": 9.5
+  },
+  {
+   "year": 2017,
+   "category": "Cosmetics",
+   "pct": 6.8
+  },
+  {
+   "year": 2017,
+   "category": "Electrical",
+   "pct": 14.9
+  },
+  {
+   "year": 2017,
+   "category": "Jewellery",
+   "pct": 3.3
+  },
+  {
+   "year": 2017,
+   "category": "Toys",
+   "pct": 65.4
+  },
+  {
+   "year": 2018,
+   "category": "Childcare",
+   "pct": 5.3
+  },
+  {
+   "year": 2018,
+   "category": "Cosmetics",
+   "pct": 10.1
+  },
+  {
+   "year": 2018,
+   "category": "Electrical",
+   "pct": 16.8
+  },
+  {
+   "year": 2018,
+   "category": "Jewellery",
+   "pct": 5.2
+  },
+  {
+   "year": 2018,
+   "category": "Toys",
+   "pct": 62.6
+  },
+  {
+   "year": 2019,
+   "category": "Childcare",
+   "pct": 7.0
+  },
+  {
+   "year": 2019,
+   "category": "Cosmetics",
+   "pct": 9.0
+  },
+  {
+   "year": 2019,
+   "category": "Electrical",
+   "pct": 17.6
+  },
+  {
+   "year": 2019,
+   "category": "Jewellery",
+   "pct": 4.6
+  },
+  {
+   "year": 2019,
+   "category": "Toys",
+   "pct": 61.8
+  },
+  {
+   "year": 2020,
+   "category": "Childcare",
+   "pct": 5.8
+  },
+  {
+   "year": 2020,
+   "category": "Cosmetics",
+   "pct": 8.9
+  },
+  {
+   "year": 2020,
+   "category": "Electrical",
+   "pct": 21.6
+  },
+  {
+   "year": 2020,
+   "category": "Jewellery",
+   "pct": 6.7
+  },
+  {
+   "year": 2020,
+   "category": "Toys",
+   "pct": 57.0
+  },
+  {
+   "year": 2021,
+   "category": "Childcare",
+   "pct": 6.9
+  },
+  {
+   "year": 2021,
+   "category": "Cosmetics",
+   "pct": 5.8
+  },
+  {
+   "year": 2021,
+   "category": "Electrical",
+   "pct": 23.2
+  },
+  {
+   "year": 2021,
+   "category": "Jewellery",
+   "pct": 17.3
+  },
+  {
+   "year": 2021,
+   "category": "Toys",
+   "pct": 46.8
+  },
+  {
+   "year": 2022,
+   "category": "Childcare",
+   "pct": 5.9
+  },
+  {
+   "year": 2022,
+   "category": "Cosmetics",
+   "pct": 19.5
+  },
+  {
+   "year": 2022,
+   "category": "Electrical",
+   "pct": 15.9
+  },
+  {
+   "year": 2022,
+   "category": "Jewellery",
+   "pct": 12.8
+  },
+  {
+   "year": 2022,
+   "category": "Toys",
+   "pct": 45.8
+  },
+  {
+   "year": 2023,
+   "category": "Childcare",
+   "pct": 5.1
+  },
+  {
+   "year": 2023,
+   "category": "Cosmetics",
+   "pct": 50.8
+  },
+  {
+   "year": 2023,
+   "category": "Electrical",
+   "pct": 15.5
+  },
+  {
+   "year": 2023,
+   "category": "Jewellery",
+   "pct": 7.7
+  },
+  {
+   "year": 2023,
+   "category": "Toys",
+   "pct": 20.9
+  },
+  {
+   "year": 2024,
+   "category": "Childcare",
+   "pct": 4.6
+  },
+  {
+   "year": 2024,
+   "category": "Cosmetics",
+   "pct": 53.7
+  },
+  {
+   "year": 2024,
+   "category": "Electrical",
+   "pct": 15.4
+  },
+  {
+   "year": 2024,
+   "category": "Jewellery",
+   "pct": 3.9
+  },
+  {
+   "year": 2024,
+   "category": "Toys",
+   "pct": 22.4
+  },
+  {
+   "year": 2025,
+   "category": "Childcare",
+   "pct": 3.4
+  },
+  {
+   "year": 2025,
+   "category": "Cosmetics",
+   "pct": 53.9
+  },
+  {
+   "year": 2025,
+   "category": "Electrical",
+   "pct": 16.5
+  },
+  {
+   "year": 2025,
+   "category": "Jewellery",
+   "pct": 3.2
+  },
+  {
+   "year": 2025,
+   "category": "Toys",
+   "pct": 23.0
+  },
+  {
+   "year": 2026,
+   "category": "Childcare",
+   "pct": 5.7
+  },
+  {
+   "year": 2026,
+   "category": "Cosmetics",
+   "pct": 31.2
+  },
+  {
+   "year": 2026,
+   "category": "Electrical",
+   "pct": 29.0
+  },
+  {
+   "year": 2026,
+   "category": "Jewellery",
+   "pct": 3.4
+  },
+  {
+   "year": 2026,
+   "category": "Toys",
+   "pct": 30.7
+  }
+ ],
+ "top_origins_5cat": [
+  {
+   "origin": "People's Republic of China",
+   "alerts": 9751
+  },
+  {
+   "origin": "Unknown",
+   "alerts": 1739
+  },
+  {
+   "origin": "Italy",
+   "alerts": 1729
+  },
+  {
+   "origin": "France",
+   "alerts": 548
+  },
+  {
+   "origin": "Germany",
+   "alerts": 500
+  },
+  {
+   "origin": "Poland",
+   "alerts": 449
+  },
+  {
+   "origin": "Spain",
+   "alerts": 357
+  },
+  {
+   "origin": "United Kingdom",
+   "alerts": 252
+  },
+  {
+   "origin": "T\u00fcrkiye",
+   "alerts": 218
+  },
+  {
+   "origin": "The Netherlands",
+   "alerts": 196
+  }
+ ],
+ "missing_by_year": [
+  {
+   "year": 2015,
+   "field": "Alert description",
+   "pct_empty": 99.7
+  },
+  {
+   "year": 2015,
+   "field": "Barcode",
+   "pct_empty": 100.0
+  },
+  {
+   "year": 2015,
+   "field": "Brand",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2015,
+   "field": "Main image",
+   "pct_empty": 12.7
+  },
+  {
+   "year": 2016,
+   "field": "Alert description",
+   "pct_empty": 99.6
+  },
+  {
+   "year": 2016,
+   "field": "Barcode",
+   "pct_empty": 100.0
+  },
+  {
+   "year": 2016,
+   "field": "Brand",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2016,
+   "field": "Main image",
+   "pct_empty": 21.5
+  },
+  {
+   "year": 2017,
+   "field": "Alert description",
+   "pct_empty": 94.6
+  },
+  {
+   "year": 2017,
+   "field": "Barcode",
+   "pct_empty": 100.0
+  },
+  {
+   "year": 2017,
+   "field": "Brand",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2017,
+   "field": "Main image",
+   "pct_empty": 21.5
+  },
+  {
+   "year": 2018,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2018,
+   "field": "Barcode",
+   "pct_empty": 100.0
+  },
+  {
+   "year": 2018,
+   "field": "Brand",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2018,
+   "field": "Main image",
+   "pct_empty": 20.3
+  },
+  {
+   "year": 2019,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2019,
+   "field": "Barcode",
+   "pct_empty": 99.4
+  },
+  {
+   "year": 2019,
+   "field": "Brand",
+   "pct_empty": 0.4
+  },
+  {
+   "year": 2019,
+   "field": "Main image",
+   "pct_empty": 24.2
+  },
+  {
+   "year": 2020,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2020,
+   "field": "Barcode",
+   "pct_empty": 55.7
+  },
+  {
+   "year": 2020,
+   "field": "Brand",
+   "pct_empty": 25.9
+  },
+  {
+   "year": 2020,
+   "field": "Main image",
+   "pct_empty": 22.3
+  },
+  {
+   "year": 2021,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2021,
+   "field": "Barcode",
+   "pct_empty": 58.0
+  },
+  {
+   "year": 2021,
+   "field": "Brand",
+   "pct_empty": 25.1
+  },
+  {
+   "year": 2021,
+   "field": "Main image",
+   "pct_empty": 26.5
+  },
+  {
+   "year": 2022,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2022,
+   "field": "Barcode",
+   "pct_empty": 51.4
+  },
+  {
+   "year": 2022,
+   "field": "Brand",
+   "pct_empty": 22.7
+  },
+  {
+   "year": 2022,
+   "field": "Main image",
+   "pct_empty": 15.3
+  },
+  {
+   "year": 2023,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2023,
+   "field": "Barcode",
+   "pct_empty": 38.1
+  },
+  {
+   "year": 2023,
+   "field": "Brand",
+   "pct_empty": 20.4
+  },
+  {
+   "year": 2023,
+   "field": "Main image",
+   "pct_empty": 5.4
+  },
+  {
+   "year": 2024,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2024,
+   "field": "Barcode",
+   "pct_empty": 31.9
+  },
+  {
+   "year": 2024,
+   "field": "Brand",
+   "pct_empty": 20.8
+  },
+  {
+   "year": 2024,
+   "field": "Main image",
+   "pct_empty": 0.5
+  },
+  {
+   "year": 2025,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2025,
+   "field": "Barcode",
+   "pct_empty": 36.8
+  },
+  {
+   "year": 2025,
+   "field": "Brand",
+   "pct_empty": 19.3
+  },
+  {
+   "year": 2025,
+   "field": "Main image",
+   "pct_empty": 0.4
+  },
+  {
+   "year": 2026,
+   "field": "Alert description",
+   "pct_empty": 0.0
+  },
+  {
+   "year": 2026,
+   "field": "Barcode",
+   "pct_empty": 47.6
+  },
+  {
+   "year": 2026,
+   "field": "Brand",
+   "pct_empty": 25.4
+  },
+  {
+   "year": 2026,
+   "field": "Main image",
+   "pct_empty": 0.0
+  }
+ ]
+}
