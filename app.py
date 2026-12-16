@@ -20,6 +20,10 @@ HERE = Path(__file__).parent
 SHORT_TO_FULL = {v: k for k, v in CATEGORY_SHORT.items()}
 FLAG_COLOURS = {"Red": "#A61E4D", "Amber": "#C9971C", "Green": "#2E6B4A"}
 FLAG_TEXT = {"Red": "#FBEFF3", "Amber": "#16241D", "Green": "#F3F8F4"}
+MODEL_SCALE = alt.Scale(domain=["Logistic regression", "Gradient boosting", "Category-only baseline"],
+                        range=["#A61E4D", "#2E6B4A", "#9AA8A0"])
+CAT_SCALE = alt.Scale(domain=["Cosmetics", "Toys", "Jewellery", "Childcare", "Electrical"],
+                      range=["#A61E4D", "#2E6B4A", "#C9971C", "#6B4E8C", "#5B6A62"])
 FLAG_ACTION = {
     "Red": "Check this listing first. Hold it until a moderator reviews it.",
     "Amber": "Review when the Red queue is clear. Ask the seller for test reports if unsure.",
@@ -168,7 +172,8 @@ def explanation_chart(expl: pd.DataFrame):
     expl["label"] = expl["feature"] + ": " + expl["value"].astype(str).str.slice(0, 30)
     chart = alt.Chart(expl).mark_bar(cornerRadius=4).encode(
         x=alt.X("contribution:Q", title="Push on the risk (log-odds, SHAP value)"),
-        y=alt.Y("label:N", sort=alt.EncodingSortField("contribution", op="sum", order="descending"), title=None),
+        y=alt.Y("label:N", sort=alt.EncodingSortField("contribution", op="sum", order="descending"), title=None,
+              axis=alt.Axis(labelLimit=360)),
         color=alt.condition("datum.contribution > 0", alt.value("#A61E4D"), alt.value("#2E6B4A")),
         tooltip=["feature", "value", alt.Tooltip("contribution:Q", format="+.2f"), "direction"],
     ).properties(height=220)
@@ -322,6 +327,8 @@ with tab_batch:
                              "counterfeit", "lookalike_chemical", "top_similarity", "flag_reason"]].copy()
                 table.attrs = {}
                 table["category"] = table["category"].map(CATEGORY_SHORT)
+                table["score"] = (table["score"] * 100).round(0)
+                table["top_similarity"] = (table["top_similarity"] * 100).round(0)
                 table = table.sort_values("score", ascending=False).reset_index(drop=True)
                 counts = table["flag"].value_counts()
                 k1, k2, k3, k4 = st.columns(4)
@@ -330,10 +337,10 @@ with tab_batch:
                 k3.metric("🟡 Amber", int(counts.get("Amber", 0)))
                 k4.metric("🟢 Green", int(counts.get("Green", 0)))
                 st.dataframe(table, width="stretch", hide_index=True, column_config={
-                    "score": st.column_config.ProgressColumn("Chemical risk", min_value=0, max_value=1,
-                                                             format="percent"),
+                    "score": st.column_config.ProgressColumn("Chemical risk", min_value=0, max_value=100,
+                                                             format="%.0f%%"),
                     "lookalike_chemical": st.column_config.NumberColumn("Chemical look-alikes (of 5)"),
-                    "top_similarity": st.column_config.NumberColumn("Closest match", format="percent"),
+                    "top_similarity": st.column_config.NumberColumn("Closest match", format="%.0f%%"),
                     "flag_reason": "Why"})
                 st.download_button("Download results (CSV)", table.to_csv(index=False),
                                    "safecart_results.csv", "text/csv")
@@ -372,7 +379,7 @@ because alerts from the same weeks look alike. Settings were tuned with **forwar
         st.altair_chart(alt.Chart(pr).mark_line(strokeWidth=2.5).encode(
             x=alt.X("recall:Q", title="Recall (share of chemical cases caught)"),
             y=alt.Y("precision:Q", title="Precision (share of flags that are right)", scale=alt.Scale(zero=False)),
-            color=alt.Color("model:N", scale=alt.Scale(range=["#9AA8A0", "#A61E4D", "#2E6B4A"]),
+            color=alt.Color("model:N", scale=MODEL_SCALE,
                             legend=alt.Legend(orient="bottom")),
         ).properties(height=330), width="stretch")
     with c2:
@@ -383,7 +390,7 @@ because alerts from the same weeks look alike. Settings were tuned with **forwar
             x="predicted:Q", y="observed:Q") + alt.Chart(cal).mark_line(point=True, strokeWidth=2.5).encode(
             x=alt.X("predicted:Q", title="Average predicted chance"),
             y=alt.Y("observed:Q", title="Actual share chemical"),
-            color=alt.Color("model:N", scale=alt.Scale(range=["#2E6B4A", "#A61E4D"]),
+            color=alt.Color("model:N", scale=MODEL_SCALE,
                             legend=alt.Legend(orient="bottom")))).properties(height=330), width="stretch")
 
     st.markdown("#### Inside each category (the fair test)")
@@ -419,7 +426,7 @@ because alerts from the same weeks look alike. Settings were tuned with **forwar
                 for m, d in metrics["tuning"]["per_year"].items() for y, v in d.items()]
         st.altair_chart(alt.Chart(pd.DataFrame(rows)).mark_line(point=True, strokeWidth=2.5).encode(
             x=alt.X("year:O", title="Validation year"), y=alt.Y("pr_auc:Q", title="PR-AUC", scale=alt.Scale(zero=False)),
-            color=alt.Color("model:N", scale=alt.Scale(range=["#9AA8A0", "#2E6B4A", "#A61E4D"]),
+            color=alt.Color("model:N", scale=MODEL_SCALE,
                             legend=alt.Legend(orient="bottom"))).properties(height=300), width="stretch")
     with c4:
         st.markdown("#### Red / Amber / Green on the test years")
@@ -498,7 +505,7 @@ with tab_data:
         st.markdown("#### Category mix per year")
         st.altair_chart(alt.Chart(pd.DataFrame(eda["category_mix"])).mark_line(point=True, strokeWidth=2).encode(
             x=alt.X("year:O", title=None), y=alt.Y("pct:Q", title="% of our alerts"),
-            color=alt.Color("category:N", legend=alt.Legend(orient="bottom", title=None))).properties(height=300),
+            color=alt.Color("category:N", scale=CAT_SCALE, legend=alt.Legend(orient="bottom", title=None))).properties(height=300),
             width="stretch")
 
     st.markdown("#### Key columns")
