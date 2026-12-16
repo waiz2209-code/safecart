@@ -11,6 +11,8 @@ For each listing it:
 2. **Finds the 5 most similar past EU alerts** (with photos and links to the official alert).
 3. **Flags it Red, Amber or Green** and explains which details pushed the score up or down (SHAP values).
 
+**Live app:** https://safecart-itu-psds.streamlit.app
+
 Team: Waiz Jawad (BSEDS-23016) and Saad Ajmal (BSEDS-23070). Problem Solving with Data Science, ITU Lahore.
 
 ## Project files
@@ -25,7 +27,8 @@ Team: Waiz Jawad (BSEDS-23016) and Saad Ajmal (BSEDS-23070). Problem Solving wit
 | `eda.json` | Summary numbers and chart data |
 | `safecart_models.joblib` | The trained models |
 | `metrics.json` | Every result shown in the app |
-| `tests/test_app.py` | Automated tests that click through the whole app |
+| `test_app.py` | Automated tests that click through the whole app |
+| `make_fake_data.py` | Makes a small fake dataset, only for testing the code |
 
 ## Method in one paragraph
 
@@ -44,19 +47,19 @@ pip install -r requirements.txt
 python prepare_data.py "PDS EU-DATASET.xlsx"   # only needed if you change the data
 python train.py                                # only needed if you change the models
 streamlit run app.py
-python -m pytest -q tests                      # optional: run the automated tests
+python -m pytest -q test_app.py                # optional: run the automated tests
 ```
 
 ## Put it online for free (Streamlit Community Cloud)
 
-1. Create a **public** GitHub repository (for example `safecart`) and upload every file in this folder,
-   keeping the `tests` and `.streamlit` folders.
+1. Create a **public** GitHub repository (for example `safecart`) and upload every file in this folder
+   (and `.streamlit/config.toml` for the colour theme).
 2. Go to **share.streamlit.io** and sign in with GitHub. No card is needed.
 3. Click **Create app** → **Deploy a public app from GitHub**.
 4. Pick the repository, branch `main`, main file `app.py`.
-5. Under **Advanced settings** choose **Python 3.12**. Click **Deploy**.
-6. The first start takes 2 to 4 minutes while packages install. Then copy the link (like
-   `https://safecart.streamlit.app`) and submit it.
+5. Under **Advanced settings** choose **Python 3.13**. Click **Deploy**.
+6. The first start takes 2 to 4 minutes while packages install. Then copy the link (ours is
+   `https://safecart-itu-psds.streamlit.app`) and submit it.
 
 ## Limits
 
